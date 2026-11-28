@@ -40,11 +40,11 @@
       "description": "Open MultiTab Recorder"
     },
     "toggle-recording": {
-      "suggested_key": { "default": "Alt+Shift+R" },
+      "suggested_key": { "default": "Alt+Shift+Y" },
       "description": "Start / stop recording the current tab"
     },
     "toggle-pause": {
-      "suggested_key": { "default": "Alt+Shift+P" },
+      "suggested_key": { "default": "Alt+Shift+U" },
       "description": "Pause / resume recording of the current tab"
     }
   }

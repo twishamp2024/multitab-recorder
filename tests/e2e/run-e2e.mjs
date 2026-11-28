@@ -85,6 +85,8 @@ writeFileSync(
 );
 const browser = await puppeteer.launch({
   headless: process.env.HEADFUL ? false : true,
+  // CHROME_PATH runs the test in another Chrome build, e.g. the installed Google Chrome.
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
   pipe: true,
   enableExtensions: true,
   userDataDir: PROFILE,

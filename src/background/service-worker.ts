@@ -186,7 +186,7 @@ async function startRecording(tabId: number): Promise<SessionSnapshot> {
       await forgetInvoked(tabId);
       throw new RecorderError(
         'NOT_INVOKED',
-        'Chrome only lets an extension capture a tab after you open it on that tab. Switch to the tab and click the MultiTab Recorder icon (or press Alt+Shift+R there).',
+        'Chrome only lets an extension capture a tab after you open it on that tab. Switch to the tab and click the MultiTab Recorder icon (or press Alt+Shift+Y there).',
       );
     }
     throw new RecorderError(code, message);

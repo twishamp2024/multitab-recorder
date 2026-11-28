@@ -48,6 +48,11 @@
   box-sizing: border-box;
 }
 
+/* Component display rules (e.g. .footer { display: flex }) must not override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;

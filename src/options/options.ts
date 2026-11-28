@@ -529,7 +529,7 @@ async function renderShortcuts(): Promise<void> {
       'div',
       { class: 'folder-list' },
       ...cmds.map((c) =>
-        h('div', { class: 'folder-item' }, h('span', { class: 'pill pill-accent mono', style: 'min-width:92px;justify-content:center' }, c.shortcut || 'not set'), h('span', null, c.description || c.name)),
+        h('div', { class: 'folder-item' }, h('span', { class: 'pill pill-accent mono', style: 'min-width:92px;justify-content:center' }, c.shortcut || 'not set'), h('span', null, c.name === '_execute_action' ? 'Open the MultiTab Recorder popup' : c.description || c.name)),
       ),
     ),
   );
@@ -594,7 +594,7 @@ function renderHelp(): void {
     h(
       'p',
       null,
-      'Chrome only lets an extension capture a tab after you invoked it on that tab: clicking the toolbar icon, or pressing the shortcut (Alt+Shift+R by default) while the tab is in front. The tab list marks tabs that are ready as “Ready”. For other tabs, “Go to tab” switches to it – open the popup there and the recording starts automatically. Once started, a recording continues no matter which tab is active, and survives navigation inside that tab.',
+      'Chrome only lets an extension capture a tab after you invoked it on that tab: clicking the toolbar icon, or pressing the shortcut (Alt+Shift+Y by default) while the tab is in front. The tab list marks tabs that are ready as “Ready”. For other tabs, “Go to tab” switches to it – open the popup there and the recording starts automatically. Once started, a recording continues no matter which tab is active, and survives navigation inside that tab.',
     ),
     h('h3', null, 'Protected pages'),
     h('p', null, 'Browser pages (chrome://…), the Chrome Web Store and other extensions’ pages cannot be captured. DRM-protected video (e.g. some streaming services) may record as a black picture.'),

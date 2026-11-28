@@ -64,7 +64,7 @@ service worker and offscreen document need the reload).
 
 ### Recording tabs
 
-1. Go to the tab you want to record and click the MultiTab Recorder icon (or press **Alt+Shift+R** to start/stop right away).
+1. Go to the tab you want to record and click the MultiTab Recorder icon (or press **Alt+Shift+Y** to start/stop right away).
 2. Press **Record** next to the tab. The popup can be closed – recording continues.
 3. Repeat on other tabs. Each tab gets its own card under *Active recordings* with its own **Pause / Resume / Stop**.
 
@@ -208,4 +208,23 @@ decode completely with ffmpeg and play in Chrome. The 5-minute file is 302 s
 long, the paused recording is 10 s shorter than its wall-clock time, and the
 recovered file contains everything up to the simulated crash. Chrome's memory
 stayed flat at about 790 MB while the long recording's staged file grew from
-24 MB to 55 MB.
+24 MB to 55 MB. The same suite also passes (57/57, 60-second long recording)
+in the installed Google Chrome 158, run visibly:
+
+```powershell
+$env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"; $env:HEADFUL = "1"; npm run test:e2e
+```
+
+### UI walkthrough
+
+```powershell
+$env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"; npm run test:ui
+```
+
+Opens a visible Chrome and clicks through the extension like a user would:
+the real popup (opened through the toolbar action), Record on two tabs with and
+without the microphone (your computer's default input device), Pause, closing
+and reopening the popup, Stop all, Settings (folder, microphone grant,
+shortcuts), and the library's Rename, Delete (including Esc to cancel), Copy
+path and Open in the built-in player. Screenshots are saved to
+`tests/e2e/output/ui/`. Last run: 22/22 checks passed.
