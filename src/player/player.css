@@ -1,0 +1,8 @@
+@import '../shared/ui.css';
+.player { max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.player-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.player-head h1 { font-size: 18px; margin: 0 0 2px; }
+.player-head p { margin: 0; }
+.stage { padding: 0; overflow: hidden; min-height: 240px; display: flex; align-items: center; justify-content: center; }
+.stage video { width: 100%; max-height: 78vh; background: #000; display: block; }
+.stage .notice { margin: 24px; }

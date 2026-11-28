@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MultiTab Recorder</title>
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <div class="brand">
+          <span class="logo" id="logo"></span>
+          <div>
+            <div class="brand-name">MultiTab Recorder</div>
+            <div class="brand-sub" id="brand-sub">Record tabs independently</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="open-library" title="Recording library" aria-label="Recording library"></button>
+          <button class="icon-btn" id="open-settings" title="Settings" aria-label="Settings"></button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Recording overview">
+        <div class="stat"><div class="stat-value" id="stat-active">0</div><div class="stat-label"><span class="dot dot-rec"></span>Recording</div></div>
+        <div class="stat"><div class="stat-value" id="stat-paused">0</div><div class="stat-label"><span class="dot dot-pause"></span>Paused</div></div>
+        <div class="stat"><div class="stat-value" id="stat-total">0</div><div class="stat-label">Total sessions</div></div>
+      </section>
+
+      <section class="storage card" id="storage"></section>
+
+      <section class="quick" aria-label="Recording options">
+        <div class="segmented" id="quality" role="group" aria-label="Quality"></div>
+        <label class="switch" title="Record the tab's own audio"><input type="checkbox" id="opt-audio" /><span class="track"></span><span class="switch-label">Tab audio</span></label>
+        <label class="switch" title="Mix your microphone into new recordings"><input type="checkbox" id="opt-mic" /><span class="track"></span><span class="switch-label">Mic</span></label>
+      </section>
+
+      <div id="notices"></div>
+
+      <section class="block" id="active-block">
+        <h2 class="section-title"><span>Active recordings</span><button class="btn btn-ghost btn-sm" id="stop-all" hidden>Stop all</button></h2>
+        <div id="active-list" class="active-list"></div>
+      </section>
+
+      <section class="block">
+        <h2 class="section-title">
+          <span>Open tabs <span class="faint" id="tab-count"></span></span>
+          <input class="input search" id="tab-search" type="search" placeholder="Filter tabs" aria-label="Filter tabs" />
+        </h2>
+        <div id="tab-list" class="tab-list" role="list"></div>
+      </section>
+
+      <footer class="footer" id="footer" hidden>
+        <span class="muted" id="selected-count"></span>
+        <div class="footer-actions">
+          <button class="btn btn-ghost btn-sm" id="clear-selection">Clear</button>
+          <button class="btn btn-rec btn-sm" id="record-selected"></button>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

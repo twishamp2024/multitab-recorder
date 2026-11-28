@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "MultiTab Recorder",
+  "short_name": "MultiTab Rec",
+  "version": "1.0.0",
+  "description": "Record multiple Chrome tabs individually and simultaneously. Every tab gets its own file, saved to a folder you choose.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "MultiTab Recorder",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "options_page": "options/options.html",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "tabs",
+    "storage",
+    "notifications",
+    "downloads",
+    "downloads.open",
+    "unlimitedStorage"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Open MultiTab Recorder"
+    },
+    "toggle-recording": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Start / stop recording the current tab"
+    },
+    "toggle-pause": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Pause / resume recording of the current tab"
+    }
+  }
+}

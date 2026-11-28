@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MultiTab Recorder – Library &amp; Settings</title>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand"><span class="logo" id="logo"></span><div><div class="brand-name">MultiTab Recorder</div><div class="brand-sub">v<span id="version"></span></div></div></div>
+        <nav class="nav" aria-label="Sections">
+          <a href="#library" data-section="library">Recording library</a>
+          <a href="#settings" data-section="settings">Settings</a>
+          <a href="#help" data-section="help">Permissions &amp; limits</a>
+        </nav>
+        <div class="sidebar-foot faint">Recordings never leave your computer.</div>
+      </aside>
+
+      <main class="main">
+        <!-- LIBRARY -------------------------------------------------------- -->
+        <section id="section-library" class="section" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Recording library</h1>
+              <p class="muted" id="library-summary"></p>
+            </div>
+            <div class="toolbar">
+              <input class="input" id="lib-search" type="search" placeholder="Search recordings" aria-label="Search recordings" />
+              <select class="select" id="lib-filter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="completed">Saved</option>
+                <option value="active">In progress</option>
+                <option value="attention">Needs attention</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+          </header>
+          <div id="library-notices"></div>
+          <div id="library-list" class="library-list"></div>
+        </section>
+
+        <!-- SETTINGS ------------------------------------------------------- -->
+        <section id="section-settings" class="section" hidden>
+          <header class="page-head"><div><h1>Settings</h1><p class="muted">Changes apply to new recordings. Running recordings keep their settings and destination.</p></div></header>
+
+          <div class="card panel">
+            <h2>Storage location</h2>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="storageMode" value="folder" /> <span><b>Folder on my computer</b><br /><span class="muted">Files are written straight into a folder you pick (e.g. D:\MyRecordings\ChromeRecordings).</span></span></label>
+              <label class="radio"><input type="radio" name="storageMode" value="downloads" /> <span><b>Chrome Downloads</b><br /><span class="muted">Uses Chrome's download location. Supports “Show in folder”.</span></span></label>
+            </div>
+
+            <div id="folder-settings" class="sub">
+              <div class="folder-box" id="folder-box"></div>
+              <div class="field-row">
+                <label class="field grow">
+                  <span>Create / use subfolder inside the picked folder <span class="faint">(optional)</span></span>
+                  <input class="input" id="subfolder" placeholder="e.g. ChromeRecordings" />
+                </label>
+                <button class="btn btn-primary" id="choose-folder">Choose Recording Folder</button>
+              </div>
+              <label class="field">
+                <span>Full path of this folder <span class="faint">(optional – Chrome never reveals it to extensions; used for display and “Copy path”)</span></span>
+                <input class="input mono" id="display-path" placeholder="D:\MyRecordings\ChromeRecordings" />
+              </label>
+              <div id="other-folders"></div>
+              <div class="field">
+                <span>Disk write mode</span>
+                <div class="radio-row compact">
+                  <label class="radio"><input type="radio" name="writeMode" value="staged" /> <span><b>Crash-safe</b> <span class="pill pill-accent">recommended</span><br /><span class="muted">Chunks are flushed to the extension's private storage every second, then moved into your folder when you stop. Survives crashes and lets you recover interrupted recordings. Needs temporary free space on Chrome's profile drive.</span></span></label>
+                  <label class="radio"><input type="radio" name="writeMode" value="direct" /> <span><b>Direct</b><br /><span class="muted">Streams straight into the chosen folder – no second copy. Chrome only commits the file when the recording stops, so a crash loses that recording.</span></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div id="downloads-settings" class="sub">
+              <div class="field-row">
+                <label class="field grow"><span>Sub-folder inside Downloads</span><input class="input" id="downloads-subfolder" placeholder="MultiTab Recorder" /></label>
+                <label class="switch"><input type="checkbox" id="downloads-saveas" /><span class="track"></span><span>Ask where to save each file</span></label>
+              </div>
+              <p class="muted small">Change Chrome's download location in <a href="#" id="open-download-settings">chrome://settings/downloads</a> to send recordings to another drive.</p>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <h2>Recording</h2>
+            <div class="grid-2">
+              <label class="field"><span>Quality preset</span><select class="select" id="quality"></select></label>
+              <label class="field"><span>Format / codec</span><select class="select" id="mime"></select></label>
+            </div>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="tab-audio" /><span class="track"></span><span>Record tab audio</span></label>
+              <label class="switch"><input type="checkbox" id="play-audio" /><span class="track"></span><span>Keep tab audio audible while recording</span></label>
+              <label class="switch"><input type="checkbox" id="mic" /><span class="track"></span><span>Mix in microphone</span></label>
+            </div>
+            <div class="mic-row" id="mic-row"></div>
+          </div>
+
+          <div class="card panel">
+            <h2>Files &amp; behaviour</h2>
+            <label class="field"><span>File name template <span class="faint">({title} {domain} {date} {time} {id})</span></span><input class="input mono" id="template" /></label>
+            <p class="muted small">Preview: <span class="mono" id="template-preview"></span></p>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="notifications" /><span class="track"></span><span>Show notifications</span></label>
+              <label class="switch"><input type="checkbox" id="auto-recover" /><span class="track"></span><span>Automatically recover interrupted recordings</span></label>
+            </div>
+            <label class="field narrow"><span>Warn when free space drops below (MB)</span><input class="input" type="number" min="0" step="256" id="low-disk" /></label>
+            <p class="muted small" id="storage-estimate"></p>
+          </div>
+
+          <div class="card panel">
+            <h2>Keyboard shortcuts</h2>
+            <div id="shortcuts"></div>
+            <p class="muted small">Change them at <a href="#" id="open-shortcuts">chrome://extensions/shortcuts</a>. A shortcut counts as opening the extension on the current tab, so it can start a recording there directly.</p>
+          </div>
+        </section>
+
+        <!-- HELP ----------------------------------------------------------- -->
+        <section id="section-help" class="section" hidden>
+          <header class="page-head"><div><h1>Permissions &amp; limits</h1><p class="muted">What the extension can and cannot do, and why.</p></div></header>
+          <div class="card panel prose" id="help-content"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="dialog" class="dialog"></dialog>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>
